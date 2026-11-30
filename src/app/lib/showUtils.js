@@ -5,31 +5,16 @@ export const STATUSES = [
   { value: "completed", label: "Completed" },
   { value: "dropped", label: "Dropped" },
 ];
-
-export const STATUS_LABEL = {
-  watching: "Watching",
-  planned: "Planned",
-  paused: "Paused",
-  completed: "Completed",
-  dropped: "Dropped",
-};
-
+export const STATUS_LABEL = Object.fromEntries(
+  STATUSES.map(({ value, label }) => [value, label]),
+);
 export function normalizeEpisode(value) {
   const episode = Number(value);
-
-  if (!Number.isFinite(episode) || episode < 0) {
-    return 0;
-  }
-
-  return Math.floor(episode);
+  return Number.isFinite(episode) && episode >= 0 ? Math.floor(episode) : 0;
 }
-
 export function titleHue(title) {
   let hash = 0;
-
-  for (let i = 0; i < title.length; i++) {
+  for (let i = 0; i < title.length; i++)
     hash = title.charCodeAt(i) + ((hash << 5) - hash);
-  }
-
   return Math.abs(hash) % 360;
 }
