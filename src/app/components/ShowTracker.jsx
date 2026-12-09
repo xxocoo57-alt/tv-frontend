@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { ShowForm } from "./ShowForm";
+import { useAuth } from "@clerk/nextjs";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
@@ -11,6 +12,7 @@ export default function ShowTracker({ activeProfileId = "" }) {
   const [error, setError] = useState("");
   const [actionError, setActionError] = useState("");
   const [busyId, setBusyId] = useState(null);
+  const { getToken } = useAuth();
 
   // Засварлаж (edit) буй киноны ID болон түр утгууд
   const [editingId, setEditingId] = useState(null);
@@ -42,7 +44,7 @@ export default function ShowTracker({ activeProfileId = "" }) {
     }
   }, [activeProfileId]);
 
-  useEffect(() => {
+  useEffect(async () => {
     fetchShows();
   }, [fetchShows]);
 
